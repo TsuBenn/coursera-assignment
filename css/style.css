@@ -1,0 +1,53 @@
+/* ===== Springtime in Michigan — Shared Stylesheet ===== */
+/* This single stylesheet is linked by all three pages:
+   index.html, neighborhood.html, and parks.html.            */
+
+/* 1. Body: font family + font size */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 150%;
+  margin: 0;
+}
+
+/* 2. Header: background color */
+header {
+  background-color: #c8e6c9; /* soft spring green */
+  padding: 1em;
+}
+
+/* 3. Nav: background color */
+nav {
+  background-color: #81c784; /* deeper green for the navigation bar */
+  padding: 0.5em;
+}
+
+/* 4. Main: background color + font size */
+main {
+  background-color: #f1f8e9; /* very light green-tinted background */
+  font-size: 110%;
+  padding: 1em;
+}
+
+/* 5. Footer: background color */
+footer {
+  background-color: #a5d6a7; /* medium green to anchor the bottom of the page */
+  padding: 1em;
+}
+
+/* 6. List items: display + width (horizontal nav items) */
+li {
+  display: inline-block;
+  width: 200px;
+}
+
+/* 7. H1: text alignment + font family + color */
+h1 {
+  text-align: center;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #1b5e20; /* dark green for a clear, spring-themed heading */
+}
+
+/* 8. Paragraphs: line height */
+p {
+  line-height: 1.6;
+}
