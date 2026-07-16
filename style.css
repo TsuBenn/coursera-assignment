@@ -1,0 +1,284 @@
+/* Custom Monospace and TUI Styling */
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&display=swap');
+
+:root {
+    --bg-color: #0d0e11;
+    --border-color: #3f444a;
+    --text-color: #abb2bf;
+    --accent-color: #61afef;
+    --accent-dim: #2c323c;
+    --highlight: #98c379;
+    --alert: #e06c75;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Fira Code', 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 20px;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* CRT Scanline Overlay Effect */
+.scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 4px, 6px 100%;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.tui-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Custom TUI Box Borders utilizing ASCII styling ideas */
+.tui-box {
+    background-color: #16191e;
+    position: relative;
+    padding: 15px;
+}
+
+.border-double {
+    border: 4px double var(--border-color);
+}
+
+.border-single {
+    border: 1px solid var(--border-color);
+}
+
+.box-title {
+    position: absolute;
+    top: -10px;
+    left: 15px;
+    background-color: var(--bg-color);
+    padding: 0 5px;
+    color: var(--accent-color);
+    font-weight: bold;
+    font-size: 12px;
+}
+
+/* Header & Status Bar */
+.ascii-art {
+    color: var(--accent-color);
+    font-weight: bold;
+    font-size: 11px;
+    white-space: pre;
+    overflow-x: auto;
+    margin-bottom: 10px;
+}
+
+.status-bar {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px dashed var(--border-color);
+    padding-top: 8px;
+    font-size: 12px;
+    color: var(--highlight);
+}
+
+/* Main Content Layout Grid */
+.main-layout {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 15px;
+}
+
+@media (max-width: 768px) {
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Navigation Links Styling */
+.nav-links {
+    list-style: none;
+    margin-top: 10px;
+}
+
+.nav-links li {
+    padding: 8px 10px;
+    cursor: pointer;
+    margin-bottom: 5px;
+    transition: all 0.2s ease;
+}
+
+.nav-links li:hover, .nav-links li.active {
+    background-color: var(--accent-dim);
+    color: var(--accent-color);
+}
+
+.nav-links li.active::before {
+    content: "> ";
+}
+
+.nav-links .key {
+    color: var(--highlight);
+    margin-right: 5px;
+}
+
+.nav-hint {
+    margin-top: 20px;
+    font-size: 11px;
+    color: #5c6370;
+    border-top: 1px dotted var(--border-color);
+    padding-top: 10px;
+}
+
+/* Content Window Sections switching state */
+.content-area {
+    min-height: 450px;
+}
+
+.content-section {
+    display: none;
+}
+
+.content-section.active {
+    display: block;
+}
+
+.section-desc {
+    color: #5c6370;
+    margin-bottom: 15px;
+}
+
+/* TUI Interactive Gallery Styles */
+.gallery-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 20px;
+}
+
+.gallery-item {
+    padding: 6px 12px;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.gallery-item:hover, .gallery-item.active {
+    background-color: var(--accent-dim);
+    border-color: var(--accent-color);
+    color: #fff;
+}
+
+.item-status {
+    color: var(--highlight);
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+.gallery-item.active .item-status {
+    color: var(--accent-color);
+}
+
+/* Art Preview Box Layout */
+.preview-panel {
+    margin-top: 15px;
+    background-color: #0d0e11;
+}
+
+.preview-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+@media (max-width: 600px) {
+    .preview-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.image-frame {
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #000;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+}
+
+.image-frame img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    /* Adding low-fidelity pixelated vibe optionally matching retro styles */
+    image-rendering: auto;
+}
+
+.metadata-panel p {
+    margin-bottom: 8px;
+    font-size: 13px;
+    border-bottom: 1px dotted #22262d;
+    padding-bottom: 4px;
+}
+
+.metadata-panel strong {
+    color: var(--highlight);
+}
+
+/* Contact List Links */
+.contact-list {
+    list-style: none;
+}
+
+.contact-list li {
+    margin-bottom: 10px;
+}
+
+a {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+    background-color: var(--accent-dim);
+}
+
+.highlight {
+    color: var(--highlight);
+}
+
+/* Terminal Input Field Styling */
+.console-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.prompt {
+    color: var(--highlight);
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+#terminal-input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-family: 'Fira Code', monospace;
+    font-size: 14px;
+    width: 100%;
+}
